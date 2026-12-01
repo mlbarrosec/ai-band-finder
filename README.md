@@ -1,7 +1,7 @@
 Sobre o Projeto:
 _________________________________
 
-Este projeto é um serviço back-end desenvolvido em Node.js com TypeScript e Express, criado para consultar e retornar informações sobre bandas musicais utilizando a API do Google Gemini a partir do nome da banda e do idioma informado na requisição.
+Este projeto é um serviço back-end desenvolvido em Node.js com TypeScript e Express, criado para consultar e retornar informações sobre bandas musicais utilizando a API do Google Gemini ou do Groq a partir do nome da banda e do idioma informado na requisição.
 
 Configurações Iniciais:
 _________________________________
@@ -60,6 +60,26 @@ O pacote `express` fornece o framework em si, enquanto `@types/express` disponib
 O pacote `dotenv` carrega variáveis de ambiente de um arquivo `.env` para `process.env`, permitindo configurar informações sensíveis, como a chave da API do Gemini, sem deixar esses valores diretamente no código.
 
  - npm install dotenv
+
+- Google GenAi ( Gemini API )
+
+O pacote `@google/genai` é o SDK oficial do Google para integrar aplicações Node.js e TypeScript à API Gemini. Ele permite enviar solicitações aos modelos Gemini e utilizar as respostas no serviço; a chave de API deve ser configurada em uma variável de ambiente.
+
+ - npm install @google/genai
+
+- Zod
+
+Zod é uma biblioteca TypeScript utilizada para validar e transformar dados em tempo de execução. Ela permite definir esquemas de validação com segurança de tipos, facilitando a verificação de entradas como parâmetros de requisições, corpos JSON e respostas da API antes de serem processados.
+
+- npm install zod
+
+- Groq
+
+Groq é uma plataforma que oferece acesso a modelos de inteligência artificial por meio de uma API. O pacote `groq-sdk` facilita essa integração em aplicações Node.js e TypeScript; a chave de API deve ser configurada em uma variável de ambiente.
+
+- npm install --save groq-sdk
+
+// Adicionar documentações depois
 
 Como Executar:
 _________________________________
