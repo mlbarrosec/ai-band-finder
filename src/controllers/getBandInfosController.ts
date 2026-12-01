@@ -1,24 +1,59 @@
 import type { Request, Response } from "express"
-import { searchBandInfos } from "../services/getBandInfosService.js"
+import { searchBandInfosGemini } from "../services/geminiService.js"
+import { searchBandInfoGroq } from "../services/groqService.js"
 
 // Este controller recebe a requisição, valida o gênero informado e delega ao
-// serviço do Gemini a busca de um álbum. Em Node.js, controllers organizam a
-// lógica de entrada e saída das rotas: leem dados de `req`, chamam serviços ou
-// regras de negócio e enviam a resposta apropriada por meio de `res`. Também
-// tratam erros e retornam códigos HTTP adequados, mantendo a rota separada da
-// lógica de negócio.
+// serviço do Gemini a busca de um álbum. 
 
 async function getInGeminiBandInfo (req: Request, res: Response) {
-    const { bandName, language } = req.body
-    console.log('Chamei aqui', bandName, language)
+    const { bandName, language, aiAPI } = req.body
+    
     try {
-        const bandInfoResponse = await searchBandInfos()
-        console.log(bandInfoResponse)
-    }
-    catch (error) {
-        if( error instanceof Error) {
-            console.log("Erro on searching band infos", error.message)
+        
+        // verify if nameBand is valid
+        if(!bandName || bandName.trim() === "") {
+            return res.status(400).json({error: "Nome da banda não fornecido"})
         }
+
+        if(!aiAPI || aiAPI.trim() === "") {
+            return res.status(400).json({error: 'IA não selecionada, escolha gemini ou groq'})
+        }
+
+        // Verify if language is valide, if to not, set "en"
+        var finalLanguage: string = language
+        if(!language || language.trim() === "") {
+           finalLanguage = "en"
+        }
+
+                
+        if( aiAPI === 'gemini') {
+            const bandInfoResponse = await searchBandInfosGemini(bandName, finalLanguage)
+            res.json (
+            {
+                bandName: bandInfoResponse,
+                language: language
+            }
+        )
+        } else if (aiAPI === 'Groq') {
+            const bandInfoResponse = await searchBandInfoGroq(bandName, finalLanguage)
+            res.json (
+                {
+                    bandName: bandInfoResponse,
+                    language: language
+                }
+            )
+        }
+        
+        
+    }
+    catch (error: unknown) {
+        const message = error instanceof Error 
+            ? error.message 
+            : "Erro inesperado ao buscar dados da banda"
+        
+        console.error("Erro ao buscar informações da banda", error)
+
+        return res.status(400).json({error: message})
     }
 }
 
