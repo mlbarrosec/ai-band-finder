@@ -26,6 +26,8 @@ async function searchBandInfoGroq(bandName: string, language:string) {
         const prompt = `Return only a valid JSON object, with no Markdown or extra text. Find information about the band ${bandName}. Include the year of formation, city and country of origin, current members and their instruments, a description and a fun fact, and three key albums with their release dates. Use this language: ${language}.`;
 
         for (let attempt = 1; attempt <= Max_RETRIES; attempt++) {
+
+            // Chama o groqService para criar uma conclusão de chat com o modelo "openai/gpt-oss-120b" e o prompt fornecido
             const completion = await groqService.chat.completions.create({
                     model: "openai/gpt-oss-120b",
                     messages: [
